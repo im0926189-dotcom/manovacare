@@ -241,7 +241,7 @@ body{padding-bottom:76px}
   }
   var saved=null; try{saved=localStorage.getItem(KEY);}catch(e){}
   var q=null; try{q=new URLSearchParams(location.search).get('lang');}catch(e){}
-  var initial=q||saved||((navigator.language||'ar').toLowerCase().indexOf('ar')===0?'ar':'en');
+  var initial=q||saved||'ar';
   apply(initial==='en'?'en':'ar');
   document.querySelectorAll('.lang button').forEach(function(b){
     b.addEventListener('click',function(){
@@ -252,4 +252,4 @@ body{padding-bottom:76px}
 })();
 </script>
 </body>
-                            </html>
+                                                                                                        </html>
