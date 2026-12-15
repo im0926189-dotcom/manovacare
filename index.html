@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>مركز مانوفا — جدة، حي الريان</title>
-<meta name="description" content="مركز مانوفا للعناية بالرجل في جدة، حي الريان: حلاقة، مساج، حمام مغربي، بديكير، عناية بالبشرة وبادي كير. احجز على واتساب.">
+<meta name="description" content="مركز مانوفا للعناية بالرجل في جدة، حي الريان: حلاقة، مساج، حمام مغربي، بديكير وعناية بالبشرة. احجز على واتساب.">
 <meta property="og:title" content="مركز مانوفا — جدة، حي الريان">
 <meta property="og:description" content="عناية متكاملة تليق بأناقتك. جدة، حي الريان.">
 <meta property="og:type" content="website">
@@ -71,10 +71,10 @@ a{color:inherit}
 .light h2{font-size:clamp(1.7rem,6vw,2.3rem);color:var(--burgundy);margin-bottom:8px}
 .light .sub{color:rgba(78,22,32,.72);font-size:.9rem;margin:0 0 26px}
 .svc{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.svc>:last-child{grid-column:1 / -1}
 .svc-card{border:1px solid rgba(107,31,42,.18);border-radius:4px;background:#FAF4E9;padding:15px 14px 12px}
 .svc-card h3{font-size:1.1rem;color:var(--burgundy);margin-bottom:5px}
 .svc-card p{margin:0;font-size:.8rem;line-height:1.6;color:rgba(78,22,32,.78)}
-/* prices */
 /* gallery */
 .gal{padding:22px 0 58px}
 .gal h2{font-size:clamp(1.7rem,6vw,2.3rem);margin-bottom:8px}
@@ -99,14 +99,24 @@ footer .fname{font-family:'El Messiri',Georgia,serif;font-size:1.35rem;margin-bo
 footer .fnote{font-size:.8rem;color:rgba(243,234,218,.62);margin:0 0 18px}
 footer .btn{margin-bottom:14px}
 footer .fphone{font-size:.82rem;color:rgba(243,234,218,.66);text-decoration:none;letter-spacing:.08em;direction:ltr;display:inline-block;padding:12px 10px}
+/* sticky WhatsApp bar */
+body{padding-bottom:76px}
+.wa-bar{position:fixed;left:0;right:0;bottom:0;z-index:50;padding:9px 12px calc(9px + env(safe-area-inset-bottom));background:rgba(78,22,32,.95);border-top:1px solid var(--line);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.wa-bar .btn{width:100%;min-height:48px;padding:11px 18px;box-shadow:none}
 @media(min-width:720px){
+ body{padding-bottom:0}
+ .wa-bar{left:auto;right:26px;bottom:26px;padding:0;background:none;border:0;-webkit-backdrop-filter:none;backdrop-filter:none}
+ .wa-bar .btn{width:auto;min-height:0;border-radius:999px;padding:15px 24px;box-shadow:0 14px 34px rgba(0,0,0,.34)}
+
  .hero{padding:118px 0 66px}
  .hero h1{font-size:3.4rem}
  .tagline{font-size:1rem}
  .links{gap:14px;margin-top:38px;max-width:600px}
  .link{min-height:88px}
  .link span{font-size:11.5px}
- .svc{grid-template-columns:repeat(3,1fr);gap:14px}
+ .svc{grid-template-columns:repeat(6,1fr);gap:14px}
+ .svc>*{grid-column:span 2}
+ .svc>:nth-last-child(2),.svc>:last-child{grid-column:span 3}
  .gal-grid{grid-template-columns:repeat(3,1fr);gap:10px}
  .light{padding:76px 0 80px}
  .gal{padding:34px 0 84px}
@@ -124,16 +134,16 @@ footer .fphone{font-size:.82rem;color:rgba(243,234,218,.66);text-decoration:none
   <div class="wrap">
     <span class="logo"><img src="data:image/webp;base64,UklGRsAKAABXRUJQVlA4ILQKAABwLwCdASqWAJYAPpVEnEmlo6KhKfMbeLASiUAaY5YKX5VPKfjVInunPU35/SFtxedc84TfwKd78j9l/gH5Ngu57f8L1+/0/ebwAnWdoR3v9Ab53zU+x2s++h+wH5RX+p5YYsBqGjniYStL2yCU6xTSMpoe9Rft2ElmM/dAkuY8XWFC9pE29jxMqhali9LNe5BApXlYEyHqkxOosTw1IfiJzpJMjQEfbn1mHIOxcUDAFwrfZB6Dccas+QMSjUUSyujof2L0OHh+KMJG0cv1sdZJuv0rkSe1FxbO97qUKW4kHrTpSDaFOrlgEVCmd4G2sGmMUEHJOc/Pveh28jyS4QzP9+ZQcQyZZ3pnoOV2nmd8KkjNFjWY12ka7cgWJefDgnnCPcRn+FnZcHijGOnlrNPgW60djPCtafjQjEpA6NwcL2AP3S48Ekgo8IAy6lq4P/V8UKED5zwxNEvXYOEPNMkJ9fKfe1ZGQDKFo98Ob/FTw+EN7av/RT7czW1y9EqxSW3d9TgAAP76GFb5K/jHeh1AfXahovpjok5sR5EqeetpkLXcc/xm3Q8uN6atz91Yp8AqWI1M1d9r2avs6Qk8xcuW2d7HH9RzRfivYShYXO6OSzFTMtrQJfL7hUaRldokK01+8yDqsD7Pe0UI6UYmYaq2NFkibF+0BIIlMRHAINrc1qCtb5MZJIgVPtbFsLYARs39DoL3i7wIBOOAjj8FdxvT+FUrb+IGb39XumCg/AvU8si0Htb1gOzJDL4JMoQfPpDD0k+Cfc0IzVywXJkS4ESQcwiQ+lV//MsPvVEjMLiEy2hRYs0lEv8jiEKqj8XABDZbuynzOlpEzzM/6cRnpwqcpsDWebXzAA39RPaQOC6Vx/Se2ogbg3FXfkPuFU53M1dDFrVr8+HmjReuhgosKjCpuw+TYTo4fciOvYSTHXWO/njnd/RiSY6k8POSPmRF9/xA5mC1rr7qvKALJWxv2Ll3sVDGRyKBuaSbw1MeYNTmtprsAFGvqdnrZmqqMkBsrGuYCvr3p8AlypXd+OvN0/c1oY7oSs7In2kATwC2jfyw2sPG0E9LTq/Q5wNlkP+u9U7lDzPLoOQJwACOXWd7gCnQbE7JHH4N/efOxkCPIoZvv8P+Yk5Ykh9bjfCzT+w+aly7OHd+/u3mwMZiIFycSv8+9++Q0mKHtDZraSYZEM+w5UKhducttYK0WlnymPVuY/RxObvI2Uqy7hM/p6x/93MRIQA8p2E2DNIlTi5+Y2BMWU6+1URBdPVii+7NMc2aHsWWrvEnWzTYcamJw0dVgd2Hd/ZqEkWMID2nyK65IE0LqLTPZTE/q4I3TR/ghalMZDxNNag3venst3QCq6v0A8p54OMWXOhW6up8/AEbHyv5/h8h26dmDbgW6DJOKw/h++xgZsv1cXPPDjrIRbntFmzTUbnWhooASMhk9fC+cCb5iR/mGxezQMX/PRfa/x6vu/wLwDD+v4bu18ce4xlkOC3s2geUgMvnQri35cSwQ+MHf05I/nkbfZKQ3S+s+ByqcWbV65UD6CQBu0tLaSTkLWMu7kBgFLVM/ggNZ3mqN42eFpEtCMtd7ZemQO3lvzrs/COzeNjq4fJdsSV2Wfe3nxS5Le5ZhwHwkSS+gCgOnINas4pn0SgaJfS0dhTdT0g8FBVn0DmVjCkGf9OkQJrl3weHBJR1ZlIDxESHFLjDLA273fwVf0ZRcMXbzfY9D2Kfpa2+soMh0NsTHovVacmMwu6DZmk1XRTiL7jHDRKnAKoj6CMB5uLT22HcIZmZPXBvRRbupEtYESVfwONh/xIOzZOXVh5f1RwsYHAaD/UbGm1zJloKCHXogP83YW3a2tc9HZ8xGderIiAWP0laCGwDq9QXYekMlDRGTyEmnWgblXokfSuIqQNnGh8MWgCfAc2XObsbJAEHJZCRJaTr11ddsNF8xOArhWwaRMHzVdFR82sB+9V7zCa0V2VW7C3PqPN6DkXQkEZYvCXRuMqf5ktB/ZP6I1DaF6dO+2fyUCy0R8KtQeO/garrWQ1EfDKFxf4t5M5+IhTi/b9xIMNbAreddwEtrKy84dnBJYRjPggFrnTcIc0b2ENQzAbUtVVboXPPPYuFeUeEihhq+vcqawdnh3gDRjes3kHNXiNA31iZimwKbjkjLr0dprZUIXoT3IwBAcEaRBhK+ezCHTINlAwY+LRsLnIk3jvmelh9SsPAXlAcZ9YiAQBpz/xETY+Bkwf0Q0nkSC4aK9Ji65mXFOlfX5FQtpdg5BKsd2UfuYZVqCnqdXetxWZLNBDypq8bYJ0r9wyJHvEopfB5tuWghoqy0iGbcEzYd4ydBVaylxmRWnG2ZKI1Sh7SB1fSlkXGuFUDjvRqqyOQBRPwjahOQRdeMlwc6f8dJQz7usT70vGJ6JspSbQRAgtE0kqKJk3GpvsuI4sMPA9vcxT97ZViV2kAKbcCVTEuinSY3tqZfGvhUrfhs3MTjVM89j8vEkfqlWmmRWrsTPyjxeqodDWV0nG5nXPzofnc7ly9ZtAtwv3djsyLQz7ndYSQd/ysLo12NUIl17sLLb5mxE7h8irffcHf7uzFybVpHwAOoaZB/PsdWdXU/bWo+kRTOicZNcw6T4V0o6yBo8cSwWjVNvUMrsWOIVoZb+u5MvAysrw/yqMBy2xD7ttkv1colkpoZF33uyFCUNDQ0H6ofb7Tq7UIP5sXPSHbpDCpmv0EC5IyhpPJ+1H6FudT/Wryji/SB1/kXlT00RwT8G5qzd+RllbV8r6qOYoAH4zOZYcnQPCoVHaPdibOhWTFbsDVQ0DkB8F7vQYewrdSwr9KlhFvYwKKahjTZilHLWlDCtfvdu/mrQmsDBrn1h8Quu1F/JCsClnSUtEng0CnExw6n1O8wyPrqCF5KKlEeKOrEEA5Y2lufVOsXMSFxjQEdVlxJOs4k75ebIuchKkTYlLWq5lJhFYlaWk//wRPy/c2Znx77O/reMRi/14BTeUlGl9r2hx7W9nuHk0s/iOAgu3aJcEoi4yny7jqu63tq373xkHll8vMlXa0jUuFi6JTgUavCc9ejXJsHkiegsWDWDi/Q4F29WUkuZPufy2voBC5NOSQ9HZ2bhwXV1oQqv1djB15D+lMyYa8WEZUmXz1nDMAZ5PNQSFUq+mi/UToVLqDj/68MavzLB9Q/Ukok8n9stitlyO8MewhFW4X3xsDWGWTnbBcttG4z9n/KePXiNITXPYCLU/ypMCQPb4dv26AhD9O/6TVrvrmOz0tqX47DOV2ZXBV5tXi/JF3SxBx5q8TtBn09alHvWV0TMAtqhmWRmATAdlVHdPCicZzg6J5CER6SwfAaHwpVk3SvGp7n9YUMu/zGFC8UoGm1ewuf7OC6L976yn2z4ZpHCcNbwl+teGLr+twhkzH8nL9d682U5Qsna5Sz33RELz6QKeBEChOSCymTes/qQ7zoRfefWID2nbsRiW2W0mY3HyXocmtvLFNR0z2/W1/RVRGppkVdfwYE2SWhBYDDyrf4c3lHferl2Eep+OE94eWFDG/lLC9mAJymTfT3wjN8rAgO5TJsnM7QTpPQlGqb8ZYkrnuQ0UYS5oAmasXvH3Qw9lwQ3AQ50MA03W1t5t/c8fjF8kypM8sIjoGFcbJWq34EywTWAC/AAAA" alt="Manova" width="88" height="88"></span>
     <h1 data-ar="مركز مانوفا" data-en="Manova Center">مركز مانوفا</h1>
-    <p class="tagline" data-ar="عناية متكاملة تليق بأناقتك: حلاقة، بادي كير، مساج، حمام مغربي، عناية بالبشرة، وبديكير. جدة، حي الريان." data-en="Complete care for the modern gentleman: barbering, body care, massage, Moroccan bath, skin care and pedicure. Jeddah, Al Rayan district.">عناية متكاملة تليق بأناقتك: حلاقة، بادي كير، مساج، حمام مغربي، عناية بالبشرة، وبديكير. جدة، حي الريان.</p>
+    <p class="tagline" data-ar="عناية متكاملة تليق بأناقتك: حلاقة، مساج، حمام مغربي، بديكير وعناية بالبشرة. جدة، حي الريان." data-en="Complete care for the modern gentleman: barbering, massage, Moroccan bath, pedicure and skin care. Jeddah, Al Rayan district.">عناية متكاملة تليق بأناقتك: حلاقة، مساج، حمام مغربي، بديكير وعناية بالبشرة. جدة، حي الريان.</p>
     <a class="btn btn-gold" href="https://wa.me/966538448900?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%85%D8%B1%D9%83%D8%B2%20%D9%85%D8%A7%D9%86%D9%88%D9%81%D8%A7%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AD%D8%AC%D8%B2%20%D9%85%D9%88%D8%B9%D8%AF." target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 11.7a8.4 8.4 0 0 1-12.5 7.4L3.6 20.4l1.3-4.2A8.4 8.4 0 1 1 20.4 11.7z"/><path d="M9 8.6c.5 2.6 2.2 4.3 4.8 4.8l.9-1.2 1.9.9c-.2 1.4-1.5 2.1-2.9 1.8-2.8-.6-5-2.8-5.6-5.6-.3-1.4.4-2.7 1.8-2.9l.9 1.9z"/></svg><span data-ar="احجز على واتساب" data-en="Book on WhatsApp">احجز على واتساب</span>
     </a>
     <nav class="links" aria-label="Links">
+      <a class="link" href="https://wa.me/966538448900?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%85%D8%B1%D9%83%D8%B2%20%D9%85%D8%A7%D9%86%D9%88%D9%81%D8%A7%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AD%D8%AC%D8%B2%20%D9%85%D9%88%D8%B9%D8%AF." target="_blank" rel="noopener" aria-label="واتساب"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 11.7a8.4 8.4 0 0 1-12.5 7.4L3.6 20.4l1.3-4.2A8.4 8.4 0 1 1 20.4 11.7z"/><path d="M9 8.6c.5 2.6 2.2 4.3 4.8 4.8l.9-1.2 1.9.9c-.2 1.4-1.5 2.1-2.9 1.8-2.8-.6-5-2.8-5.6-5.6-.3-1.4.4-2.7 1.8-2.9l.9 1.9z"/></svg><span data-ar="واتساب" data-en="WhatsApp">واتساب</span></a>
+      <a class="link" href="https://www.google.com/maps/search/?api=1&query=%D9%85%D8%B1%D9%83%D8%B2%20%D9%85%D8%A7%D9%86%D9%88%D9%81%D8%A7%20%D8%AD%D9%8A%20%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%86%20%D8%AC%D8%AF%D8%A9" target="_blank" rel="noopener" aria-label="موقعنا"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s6.5-5.4 6.5-10.2A6.5 6.5 0 0 0 5.5 10.8C5.5 15.6 12 21 12 21z"/><circle cx="12" cy="10.6" r="2.4"/></svg><span data-ar="موقعنا" data-en="Location">موقعنا</span></a>
       <a class="link" href="https://www.instagram.com/manovacare" target="_blank" rel="noopener" aria-label="إنستقرام"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg><span data-ar="إنستقرام" data-en="Instagram">إنستقرام</span></a>
       <a class="link" href="https://www.tiktok.com/@manovacare" target="_blank" rel="noopener" aria-label="تيك توك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v10.6a3.6 3.6 0 1 1-3.1-3.57"/><path d="M14 3c.4 2.3 1.9 3.9 4.3 4.1"/></svg><span data-ar="تيك توك" data-en="TikTok">تيك توك</span></a>
       <a class="link" href="https://www.snapchat.com/add/manovacare" target="_blank" rel="noopener" aria-label="سناب شات"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2c4.9 0 8.4 2.6 8.4 6.2 0 2.4-1.5 4.3-3.9 5.4l.7 2.6-2.9-1.5c-.8.2-1.6.3-2.3.3-4.9 0-8.4-2.6-8.4-6.2S7.1 3.2 12 3.2z"/><path d="M8.6 12.1c1.6 1.3 3.2 1.3 4.8 0"/></svg><span data-ar="سناب شات" data-en="Snapchat">سناب شات</span></a>
-      <a class="link" href="https://wa.me/966538448900?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%85%D8%B1%D9%83%D8%B2%20%D9%85%D8%A7%D9%86%D9%88%D9%81%D8%A7%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AD%D8%AC%D8%B2%20%D9%85%D9%88%D8%B9%D8%AF." target="_blank" rel="noopener" aria-label="واتساب"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 11.7a8.4 8.4 0 0 1-12.5 7.4L3.6 20.4l1.3-4.2A8.4 8.4 0 1 1 20.4 11.7z"/><path d="M9 8.6c.5 2.6 2.2 4.3 4.8 4.8l.9-1.2 1.9.9c-.2 1.4-1.5 2.1-2.9 1.8-2.8-.6-5-2.8-5.6-5.6-.3-1.4.4-2.7 1.8-2.9l.9 1.9z"/></svg><span data-ar="واتساب" data-en="WhatsApp">واتساب</span></a>
-      <a class="link" href="https://www.google.com/maps/search/?api=1&query=%D9%85%D8%B1%D9%83%D8%B2%20%D9%85%D8%A7%D9%86%D9%88%D9%81%D8%A7%20%D8%AD%D9%8A%20%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%86%20%D8%AC%D8%AF%D8%A9" target="_blank" rel="noopener" aria-label="موقعنا"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s6.5-5.4 6.5-10.2A6.5 6.5 0 0 0 5.5 10.8C5.5 15.6 12 21 12 21z"/><circle cx="12" cy="10.6" r="2.4"/></svg><span data-ar="موقعنا" data-en="Location">موقعنا</span></a>
     </nav>
   </div>
 </header>
@@ -163,10 +173,6 @@ footer .fphone{font-size:.82rem;color:rgba(243,234,218,.66);text-decoration:none
       <article class="svc-card">
         <h3 data-ar="عناية بالبشرة" data-en="Skin care">عناية بالبشرة</h3>
         <p data-ar="تنظيف وتنظيف عميق للوجه." data-en="Facials and deep cleansing.">تنظيف وتنظيف عميق للوجه.</p>
-      </article>
-      <article class="svc-card">
-        <h3 data-ar="بادي كير" data-en="Body care">بادي كير</h3>
-        <p data-ar="سنفرة وعناية كاملة بالجسم." data-en="Body scrub and full body care.">سنفرة وعناية كاملة بالجسم.</p>
       </article>
     </div>
   </div>
@@ -211,6 +217,12 @@ footer .fphone{font-size:.82rem;color:rgba(243,234,218,.66);text-decoration:none
     <a class="fphone" href="tel:+966538448900">0538448900</a>
   </div>
 </footer>
+
+<div class="wa-bar">
+  <a class="btn btn-gold" href="https://wa.me/966538448900?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%85%D8%B1%D9%83%D8%B2%20%D9%85%D8%A7%D9%86%D9%88%D9%81%D8%A7%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AD%D8%AC%D8%B2%20%D9%85%D9%88%D8%B9%D8%AF." target="_blank" rel="noopener" aria-label="WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 11.7a8.4 8.4 0 0 1-12.5 7.4L3.6 20.4l1.3-4.2A8.4 8.4 0 1 1 20.4 11.7z"/><path d="M9 8.6c.5 2.6 2.2 4.3 4.8 4.8l.9-1.2 1.9.9c-.2 1.4-1.5 2.1-2.9 1.8-2.8-.6-5-2.8-5.6-5.6-.3-1.4.4-2.7 1.8-2.9l.9 1.9z"/></svg><span data-ar="احجز على واتساب" data-en="Book on WhatsApp">احجز على واتساب</span>
+  </a>
+</div>
 
 <script>
 (function(){
